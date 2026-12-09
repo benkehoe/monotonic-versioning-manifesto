@@ -64,10 +64,11 @@ graph TB
     v1.2 --> x2[change\ncompatible\nw/ v1.x]
     x2 --> v1.4((v1.4))
     
-    v2.3 --> v2.5((v2.5))
+    v2.3 --> x3[change\nincompatible\nw/ v2.x]
+    x3 --> v2.5((v2.5))
     
     v2.3 ~~~ x2
-    v1.4 ~~~ v2.5
+    v1.4 ~~~ x3
     
     classDef v1 fill:lightBlue;
     class v1.0,v1.1,v1.2,v1.4 v1;
