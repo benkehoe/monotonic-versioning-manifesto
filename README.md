@@ -64,7 +64,7 @@ graph TB
     v1.2 --> x2[change\ncompatible\nw/ v1.x]
     x2 --> v1.4((v1.4))
     
-    v2.3 --> x3[change\nincompatible\nw/ v2.x]
+    v2.3 --> x3[change\ncompatible\nw/ v2.x]
     x3 --> v2.5((v2.5))
     
     v2.3 ~~~ x2
