@@ -52,25 +52,22 @@ I'm leaning towards MonoVer, however MVer is a possibility as well as MoVer.
 
 ## Visualization
 
-An example version history:
+An example version history (ordered chronologically):
 
 ```mermaid
----
-config:
-    layout: grid
-    grid:
-        lineHops: false
----
 graph TB
-    v1.0((v1.0))@{row: 1} --> v1.1((v1.1))@{row: 2} --> v1.2((v1.2))@{row: 3}
+    v1.0((v1.0)) --> v1.1((v1.1)) --> v1.2((v1.2))
     
-    v1.2 --> x1[change\nincompatible\nw/ v1.x]@{row: 4, column: 2}
-    x1 --> v2.3((v2.3))@{row: 5, column: 2}
+    v1.2 --> x1[change\nincompatible\nw/ v1.x]
+    x1 --> v2.3((v2.3))
     
-    v1.2 --> x2[change\ncompatible\nw/ v1.x]@{row: 6}
-    x2 --> v1.4((v1.4))@{row: 7}
+    v1.2 --> x2[change\ncompatible\nw/ v1.x]
+    x2 --> v1.4((v1.4))
     
-    v2.3 --> v2.5((v2.5))@{row: 8, column: 2}
+    v2.3 --> v2.5((v2.5))
+    
+    v2.3 ~~~ x2
+    v1.4 ~~~ v2.5
     
     classDef v1 fill:lightBlue;
     class v1.0,v1.1,v1.2,v1.4 v1;
@@ -81,7 +78,7 @@ graph TB
 
 <!--
 original:
-[@asthasr](https://twitter.com/asthasr) created an example flow here (TODO: original unavailable).
+[@asthasr](https://twitter.com/asthasr) created an example flow here (NOTE: original unavailable).
 * Colored arrows are compatibility
 * Solid gray arrows are chronology
 * Dashed arrows are source code evolution (backports, etc.)
