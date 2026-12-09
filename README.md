@@ -51,12 +51,39 @@ Such a change is NOT a backwards breaking change if it is bringing the API in al
 I'm leaning towards MonoVer, however MVer is a possibility as well as MoVer.
 
 ## Visualization
-[@asthasr](https://twitter.com/asthasr) created an example flow here (TODO: original unavailable).
 
+An example version history (ordered chronologically):
+
+```mermaid
+graph TB
+    v1.0((v1.0)) --> v1.1((v1.1)) --> v1.2((v1.2))
+    
+    v1.2 --> x1[change\nincompatible\nw/ v1.x]
+    x1 --> v2.3((v2.3))
+    
+    v1.2 --> x2[change\ncompatible\nw/ v1.x]
+    x2 --> v1.4((v1.4))
+    
+    v2.3 --> x3[change\ncompatible\nw/ v2.x]
+    x3 --> v2.5((v2.5))
+    
+    v2.3 ~~~ x2
+    v1.4 ~~~ x3
+    
+    classDef v1 fill:lightBlue;
+    class v1.0,v1.1,v1.2,v1.4 v1;
+
+    classDef v2 fill:pink;
+    class v2.3,v2.5 v2;
+```
+
+<!--
+original:
+[@asthasr](https://twitter.com/asthasr) created an example flow here (NOTE: original unavailable).
 * Colored arrows are compatibility
 * Solid gray arrows are chronology
 * Dashed arrows are source code evolution (backports, etc.)
-
+-->
 ## Acknowledgments
 This is a modified version of the Semantic Versioning Specification. Thank you to Tom Preston-Werner for creating it.
 
